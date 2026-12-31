@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coffee | 精品手沖咖啡</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        canvas { width: 100%; height: 200px; display: block; }
+        .story-img canvas { height: 280px; border-radius: 12px; }
+        .cart-btn { background: #d4a373; color: #2c1e16; border: none; padding: 6px 14px; border-radius: 20px; font-weight: bold; cursor: pointer; margin-left: 15px; }
+        .cart-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; justify-content: flex-end; }
+        .cart-box { background: #faf8f5; width: 340px; max-width: 90%; height: 100%; padding: 20px; display: flex; flex-direction: column; }
+        .cart-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #d4a373; padding-bottom: 10px; margin-bottom: 15px; }
+        .cart-list { flex: 1; overflow-y: auto; }
+        .cart-row { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 10px; border-radius: 8px; margin-bottom: 10px; }
+        .q-btn { background: #efeae4; border: none; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; font-weight: bold; }
+        .pay-btn { width: 100%; background: #8c6239; color: #fff; border: none; padding: 12px; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <header id="navbar" class="navbar">
+        <div class="logo">☕ Vibe Coffee</div>
+               <nav>
+            <a href="#hero">首頁</a>
+            <a href="#menu">精選菜單</a>
+            <a href="#story">品牌故事</a>
+            <a href="tech.html" style="color: #d4a373; font-weight: bold;">✨ 技術說明</a>
+            <button class="cart-btn" onclick="openCart()">🛒 購物車 (<span id="c-num">0</span>)</button>
+        </nav>
+
+    </header>
+
+    <section id="hero" class="hero" style="background: linear-gradient(135deg, #2c1e16, #8c6239);">
+        <div class="hero-content">
+            <h1>喚醒每一天的純粹風味</h1>
+            <p>嚴選單一產區莊園豆，職人每日新鮮烘焙</p>
+            <a href="#menu" class="cta-btn">探索咖啡菜單</a>
+        </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+        <h2>精選飲品菜單</h2>
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterMenu('all')">全部</button>
+            <button class="filter-btn" onclick="filterMenu('handdrip')">手沖單品</button>
+            <button class="filter-btn" onclick="filterMenu('espresso')">義式濃縮</button>
+        </div>
+
+        <div class="menu-grid" id="menu-grid">
+            <div class="menu-card" data-category="handdrip">
+                <canvas id="img1" width="400" height="250"></canvas>
+                <h3>衣索比亞 耶加雪菲</h3>
+                <p>花香、檸檬柑橘、紅茶尾韻</p>
+                <span class="price">NT$ 150</span>
+                <button class="order-btn" onclick="orderCoffee('衣索比亞 耶加雪菲', 150)">加入購物車</button>
+            </div>
+            <div class="menu-card" data-category="espresso">
+                <canvas id="img2" width="400" height="250"></canvas>
+                <h3>海鹽焦糖拿鐵</h3>
+                <p>濃厚義式濃縮搭配綿密奶泡與手工焦糖</p>
+                <span class="price">NT$ 135</span>
+                <button class="order-btn" onclick="orderCoffee('海鹽焦糖拿鐵', 135)">加入購物車</button>
+            </div>
+            <div class="menu-card" data-category="handdrip">
+                <canvas id="img3" width="400" height="250"></canvas>
+                <h3>巴拿馬 翡翠莊園藝伎</h3>
+                <p>茉莉花香、水蜜桃、細緻酸甜感</p>
+                <span class="price">NT$ 220</span>
+                <button class="order-btn" onclick="orderCoffee('巴拿馬 翡翠莊園藝伎', 220)">加入購物車</button>
+            </div>
+            <div class="menu-card" data-category="espresso">
+                <canvas id="img4" width="400" height="250"></canvas>
+                <h3>西西里氣泡咖啡</h3>
+                <p>新鮮現榨檸檬汁結合中深焙濃縮</p>
+                <span class="price">NT$ 140</span>
+                <button class="order-btn" onclick="orderCoffee('西西里氣泡咖啡', 140)">加入購物車</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="story" class="story-section">
+        <div class="story-text">
+            <h2>關於 Vibe Coffee</h2>
+            <p>我們相信一杯好咖啡能改變一天的節奏。從生豆挑選、烘焙曲線控制到水溫萃取，每一個細節都經過精準計算，只為呈現咖啡豆最真實的風土滋味。</p>
+        </div>
+        <div class="story-img">
+            <canvas id="imgStory" width="500" height="320"></canvas>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Vibe Coffee 期末網頁實作專案</p>
+    </footer>
+
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-box">
+            <div class="cart-top">
+                <h3>🛒 您的購物車</h3>
+                <button onclick="closeCart()" style="border:none;background:none;font-size:1.5rem;cursor:pointer;">✕</button>
+            </div>
+            <div id="cart-list" class="cart-list">購物車目前是空的喔！</div>
+            <div style="border-top:1px solid #ddd;padding-top:10px;">
+                <div style="display:flex;justify-content:space-between;font-weight:bold;font-size:1.1rem;">
+                    <span>總金額：</span>
+                    <span id="c-total">NT$ 0</span>
+                </div>
+                <button class="pay-btn" onclick="payNow()">前往結帳</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">已加入購物車！</div>
+
+    <script>
+        var items = [];
+
+        function openCart() { document.getElementById('cart-modal').style.display = 'flex'; }
+        function closeCart() { document.getElementById('cart-modal').style.display = 'none'; }
+
+        function orderCoffee(name, price) {
+            var found = items.find(function(x) { return x.name === name; });
+            if (found) { found.qty++; } else { items.push({ name: name, price: price, qty: 1 }); }
+            drawCart();
+            var t = document.getElementById('toast');
+            t.textContent = '✅ 已將「' + name + '」加入購物車！';
+            t.classList.add('show');
+            setTimeout(function() { t.classList.remove('show'); }, 2000);
+        }
+
+        function modQty(i, d) {
+            items[i].qty += d;
+            if (items[i].qty <= 0) items.splice(i, 1);
+            drawCart();
+        }
+
+        function drawCart() {
+            var list = document.getElementById('cart-list');
+            var count = 0, total = 0;
+            list.innerHTML = '';
+            for (var i = 0; i < items.length; i++) {
+                count += items[i].qty;
+                total += items[i].price * items[i].qty;
+                var row = document.createElement('div');
+                row.className = 'cart-row';
+                row.innerHTML = '<div><b>' + items[i].name + '</b><br><small>NT$ ' + items[i].price + ' x ' + items[i].qty + '</small></div>' +
+                    '<div><button class="q-btn" onclick="modQty(' + i + ',-1)">-</button> ' + items[i].qty +
+                    ' <button class="q-btn" onclick="modQty(' + i + ',1)">+</button></div>';
+                list.appendChild(row);
+            }
+            if (items.length === 0) list.innerHTML = '購物車目前是空的喔！';
+            document.getElementById('c-num').textContent = count;
+            document.getElementById('c-total').textContent = 'NT$ ' + total;
+        }
+
+        function payNow() {
+            if (items.length === 0) return alert('購物車是空的喔！');
+            alert('🎉 訂單已送出！總金額：' + document.getElementById('c-total').textContent);
+            items = [];
+            drawCart();
+            closeCart();
+        }
+
+        function filterMenu(category) {
+            var cards = document.querySelectorAll('.menu-card');
+            var buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(function(btn) { btn.classList.remove('active'); });
+            event.target.classList.add('active');
+            cards.forEach(function(card) {
+                card.style.display = (category === 'all' || card.dataset.category === category) ? 'block' : 'none';
+            });
+        }
+
+        function drawCard(id, bg, icon, title) {
+            var c = document.getElementById(id);
+            var ctx = c.getContext('2d');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, c.width, c.height);
+            ctx.fillStyle = 'rgba(255,255,255,0.25)';
+            ctx.beginPath();
+            ctx.arc(c.width / 2, c.height / 2 - 10, 75, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.font = '80px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(icon, c.width / 2, c.height / 2 - 10);
+            ctx.fillStyle = '#332922';
+            ctx.font = 'bold 18px sans-serif';
+            ctx.fillText(title, c.width / 2, c.height - 28);
+        }
+
+        drawCard('img1', '#e6ccb2', '☕', 'YIRGACHEFFE');
+        drawCard('img2', '#ddb892', '🥛', 'SEA SALT LATTE');
+        drawCard('img3', '#ede0d4', '☕', 'PANAMA GEISHA');
+        drawCard('img4', '#f4e285', '🍋', 'SICILIAN COFFEE');
+        drawCard('imgStory', '#b08968', '☕', 'FRESH ROASTED BEANS');
+    </script>
+</body>
+</html>
+        
